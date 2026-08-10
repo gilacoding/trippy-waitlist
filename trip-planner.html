@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trippy — Fase 1 Mockup (Planner + Live + Gallery)</title>
+<style>
+  :root{
+    --bg:#0f1115; --frame:#1b1f27; --card:#232834; --card2:#2c323f;
+    --accent:#ff7a45; --accent2:#ffb35c; --ok:#36d399; --txt:#eef1f6;
+    --mut:#8b93a7; --line:#333a48; --ketua:#ffd166; --bad:#ff5d6c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{background:var(--bg); color:var(--txt); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .phone{width:390px; height:844px; background:var(--frame); border-radius:46px; border:10px solid #000; box-shadow:0 30px 80px rgba(0,0,0,.6); position:relative; overflow:hidden; display:flex; flex-direction:column;}
+  .notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:150px; height:30px; background:#000; border-radius:0 0 18px 18px; z-index:50;}
+  .screen{flex:1; overflow-y:auto; padding:54px 18px 90px; position:relative; scroll-behavior:smooth;}
+  .screen::-webkit-scrollbar{display:none;}
+  .view{display:none; animation:fade .25s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:22px; letter-spacing:.5px;}
+  .brand .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+  .sub{color:var(--mut); font-size:13px; margin-top:4px;}
+  h2{font-size:20px; margin-bottom:4px;}
+  .muted{color:var(--mut); font-size:13px;}
+  .btn{display:block; width:100%; padding:15px; border:none; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; margin-top:12px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1205; transition:transform .08s, filter .15s;}
+  .btn:hover{filter:brightness(1.06);}
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:var(--card2); color:var(--txt); border:1px solid var(--line);}
+  .btn.small{padding:10px 14px; font-size:13px; width:auto; display:inline-block; margin:0;}
+  .btn:disabled{opacity:.4; cursor:not-allowed; filter:grayscale(.4);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px; animation:rise .3s ease;}
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  .field{margin-top:12px;}
+  .field label{display:block; font-size:12px; color:var(--mut); margin-bottom:6px;}
+  .field input{width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--card2); color:var(--txt); font-size:14px; transition:border-color .15s;}
+  .field input:focus{outline:none; border-color:var(--accent);}
+  .row{display:flex; align-items:center; gap:10px;}
+  .avatar{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#1a1205; flex-shrink:0;}
+  .mem{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); animation:rise .3s ease;}
+  .mem:last-child{border-bottom:none;}
+  .tag{font-size:10px; padding:2px 8px; border-radius:20px; background:rgba(255,209,102,.15); color:var(--ketua); font-weight:700; white-space:nowrap;}
+  .tag.pend{background:rgba(139,147,167,.15); color:var(--mut);}
+  .tag.on{background:rgba(54,211,153,.15); color:var(--ok);}
+  .acceptbtn{background:linear-gradient(135deg,var(--ok),#2bb583); color:#06281c; border:none; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; transition:transform .08s;}
+  .acceptbtn:active{transform:scale(.94);}
+  .place{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px; animation:rise .3s ease;}
+  .place .top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .place .nm{font-weight:700; font-size:15px;}
+  .place .meta{font-size:12px; color:var(--mut); margin-top:4px;}
+  .pill{font-size:11px; padding:3px 9px; border-radius:20px; background:var(--card2); color:var(--mut); white-space:nowrap;}
+  .sortbar{display:flex; gap:6px; margin-top:12px; flex-wrap:wrap;}
+  .sortbtn{background:var(--card2); border:1px solid var(--line); color:var(--mut); border-radius:20px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; transition:.15s;}
+  .sortbtn:hover{border-color:var(--accent); color:var(--txt);}
+  .sortbtn.on{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1205; border:none;}
+  .intbtn{margin-top:10px; background:var(--card2); border:1px solid var(--line); color:var(--txt); border-radius:10px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:13px; transition:transform .12s, background .2s, border-color .2s;}
+  .intbtn:active{transform:scale(.95);}
+  .intbtn.on{background:rgba(54,211,153,.2); border-color:var(--ok); color:var(--ok); animation:pop .25s ease;}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.07);}100%{transform:scale(1);}}
+  .voters{font-size:12px; color:var(--mut); margin-top:8px;}
+  .sugg{background:var(--card); border:1px dashed var(--accent); border-radius:14px; padding:12px; margin-top:10px; cursor:pointer; transition:transform .1s, border-color .2s; animation:rise .3s ease;}
+  .sugg:hover{border-color:var(--accent2); transform:translateX(3px);}
+  .addbtn{width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1205; border:none; font-size:26px; position:absolute; right:20px; bottom:96px; cursor:pointer; box-shadow:0 8px 24px rgba(255,122,69,.4); transition:transform .12s;}
+  .addbtn:active{transform:scale(.9) rotate(90deg);}
+  .nav{position:absolute; bottom:0; left:0; right:0; height:74px; background:var(--frame); border-top:1px solid var(--line); display:flex; padding:8px 6px; gap:2px; z-index:40;}
+  .nav button{flex:1; background:none; border:none; color:var(--mut); font-size:11px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding-top:6px; transition:color .15s;}
+  .nav button .ic{font-size:18px; transition:transform .15s;}
+  .nav button:active .ic{transform:scale(1.2);}
+  .nav button.active{color:var(--accent);}
+  .banner{background:rgba(54,211,153,.12); border:1px solid rgba(54,211,153,.4); color:var(--ok); border-radius:12px; padding:10px 14px; font-size:13px; font-weight:600; margin-top:12px; animation:pop .3s ease;}
+  .lockbtn{background:linear-gradient(135deg,var(--ok),#2bb583); color:#06281c;}
+  .timeline{margin-top:12px;}
+  .tl-item{display:flex; gap:12px; padding:12px 0; border-left:2px solid var(--line); margin-left:8px; padding-left:16px; position:relative; animation:rise .3s ease;}
+  .tl-item::before{content:""; position:absolute; left:-7px; top:16px; width:12px; height:12px; border-radius:50%; background:var(--accent);}
+  .tl-item .tm{font-size:12px; color:var(--accent2); font-weight:700; min-width:54px;}
+  .tl-item .tt{font-weight:700; font-size:14px;}
+  .tl-item .td{font-size:12px; color:var(--mut);}
+  .toast{position:absolute; bottom:90px; left:50%; transform:translateX(-50%) translateY(10px); background:#000; color:#fff; padding:10px 18px; border-radius:20px; font-size:13px; opacity:0; transition:.3s; pointer-events:none; z-index:60; white-space:nowrap;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .empty{text-align:center; padding:26px 14px; color:var(--mut); font-size:13px; line-height:1.6;}
+  .empty .big{font-size:30px; display:block; margin-bottom:8px;}
+  /* LIVE */
+  .map{height:300px; border-radius:16px; margin-top:12px; background:
+     radial-gradient(circle at 30% 40%, #1f3b2e 0%, transparent 40%),
+     radial-gradient(circle at 70% 60%, #243b54 0%, transparent 45%),
+     linear-gradient(135deg,#161b22,#212833);
+     position:relative; overflow:hidden; border:1px solid var(--line);}
+  .ping{position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; transition:left .4s ease, top .4s ease;}
+  .ping .dot{width:14px; height:14px; border-radius:50%; box-shadow:0 0 0 4px rgba(54,211,153,.25); animation:pingpulse 2.2s infinite;}
+  @keyframes pingpulse{0%{box-shadow:0 0 0 4px rgba(54,211,153,.25);}70%{box-shadow:0 0 0 11px rgba(54,211,153,0);}100%{box-shadow:0 0 0 4px rgba(54,211,153,0);}}
+  .ping .lbl{font-size:10px; margin-top:4px; background:#000a; padding:1px 6px; border-radius:8px;}
+  .ping.lost .dot{background:var(--bad)!important; box-shadow:0 0 0 4px rgba(255,93,108,.25); animation:pingpulsebad 2.2s infinite;}
+  @keyframes pingpulsebad{0%{box-shadow:0 0 0 4px rgba(255,93,108,.25);}70%{box-shadow:0 0 0 11px rgba(255,93,108,0);}100%{box-shadow:0 0 0 4px rgba(255,93,108,0);}}
+  .memstat{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); animation:rise .3s ease;}
+  .memstat:last-child{border-bottom:none;}
+  .badge-lost{font-size:10px; padding:2px 8px; border-radius:20px; background:rgba(255,93,108,.15); color:var(--bad); font-weight:700; animation:pop .3s ease;}
+  .badge-ok{font-size:10px; padding:2px 8px; border-radius:20px; background:rgba(54,211,153,.15); color:var(--ok); font-weight:700;}
+  .timer{font-size:13px; color:var(--accent2); font-weight:700;}
+  /* GALLERY */
+  .gbtn{display:inline-block; width:calc(50% - 4px); padding:13px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer; text-align:center; margin-top:12px; transition:transform .1s, filter .15s;}
+  .gbtn:active{transform:scale(.96);}
+  .gcam{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1205;}
+  .gadd{background:var(--card2); color:var(--txt); border:1px solid var(--line);}
+  /* TRIP STORY */
+  .dayblock{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px; animation:rise .3s ease;}
+  .dayblock .dhead{display:flex; align-items:baseline; gap:8px;}
+  .dayblock .dname{font-weight:800; font-size:16px; color:var(--accent2);}
+  .dayblock .dloc{font-size:13px; color:var(--mut);}
+  .dayblock .dcount{margin-left:auto; font-size:12px; color:var(--mut); background:var(--card2); padding:3px 10px; border-radius:20px;}
+  .sdaytag{font-size:11px; padding:2px 8px; border-radius:20px; background:rgba(255,122,69,.15); color:var(--accent); font-weight:700; margin-left:6px;}
+  .galgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px;}
+  .tile{aspect-ratio:1; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff; position:relative; animation:pop .3s ease;}
+  .tile .by{position:absolute; bottom:3px; right:4px; font-size:9px; background:#000a; padding:1px 4px; border-radius:6px;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+    <!-- HOME -->
+    <div class="view active" id="v-home">
+      <div class="brand"><span class="dot"></span>Trippy</div>
+      <div class="sub">All-in-one trip planner · solo & grup</div>
+      <div class="card" style="margin-top:28px;"><div class="muted">Belum ada trip aktif</div></div>
+      <button class="btn" onclick="go('v-create')">+ Buat Trip Baru</button>
+      <button class="btn ghost" onclick="toast('Gabung via kode — Fase 2')">Gabung dengan Kode</button>
+      <div style="margin-top:24px;" class="muted">Fase 1 · Mockup clickable<br>Planner · Live · Gallery</div>
+    </div>
+
+    <!-- CREATE -->
+    <div class="view" id="v-create">
+      <h2>Buat Trip</h2>
+      <div class="muted">Kamu otomatis jadi Ketua Trip — penentu final itinerary.</div>
+      <div class="field"><label>Nama Trip</label><input id="tripName" placeholder="Mis. Liburan Jogja 2026"></div>
+      <div class="field"><label>Destinasi</label><input id="tripDest" placeholder="Yogyakarta"></div>
+      <div class="field"><label>Tanggal</label><input id="tripDate" type="date"></div>
+      <button class="btn" onclick="createRoom()">Buat & Undang Rombongan</button>
+      <button class="btn ghost" onclick="go('v-home')">Batal</button>
+    </div>
+
+    <!-- ROOM / PLANNER -->
+    <div class="view" id="v-room">
+      <div class="row" style="justify-content:space-between;">
+        <div><div class="brand" style="font-size:18px;"><span class="dot"></span><span id="roomName">Trip</span></div>
+          <div class="sub" id="roomMeta">— </div></div>
+        <div class="tag">KETUA</div>
+      </div>
+      <div class="card">
+        <div class="muted" style="margin-bottom:6px;">Rombongan (<span id="memCount">1</span>)</div>
+        <div id="memList"></div>
+        <button class="btn small ghost" style="margin-top:10px; width:100%" onclick="inviteMock()">+ Undang (mock)</button>
+      </div>
+      <div class="row" style="justify-content:space-between; margin-top:18px;">
+        <h2 style="font-size:16px;">Usulan Tempat</h2>
+        <span class="pill" id="sortLabel">By Rating</span>
+      </div>
+      <div class="sortbar" id="sortbar">
+        <button class="sortbtn" data-s="distance" onclick="setSort('distance')">📍 Jarak</button>
+        <button class="sortbtn" data-s="open" onclick="setSort('open')">🕐 Jam Buka</button>
+        <button class="sortbtn" data-s="rating" onclick="setSort('rating')">⭐ Rating</button>
+      </div>
+      <div id="placeList"></div>
+      <div id="lockWrap"></div>
+      <div id="itinGate"></div>
+    </div>
+
+    <!-- ADD PLACE -->
+    <div class="view" id="v-add">
+      <h2>Usulkan Tempat</h2>
+      <div class="muted">Saran dari Trippy (lokasi, jam buka, rating)</div>
+      <div id="suggList"></div>
+      <div style="margin-top:14px; font-size:13px; color:var(--mut);">— atau usulkan manual —</div>
+      <div class="field"><label>Nama Tempat</label><input id="pName" placeholder="Mis. Museum Benteng"></div>
+      <div class="field"><label>Jam Buka</label><input id="pOpen" placeholder="09:00–17:00"></div>
+      <div class="field"><label>Waktu Tempuh</label><input id="pDur" placeholder="25 menit"></div>
+      <button class="btn" onclick="addManual()">Tambah ke Usulan</button>
+      <button class="btn ghost" onclick="go('v-room')">Kembali</button>
+    </div>
+
+    <!-- ITINERARY -->
+    <div class="view" id="v-itin">
+      <div class="banner">✓ Itinerary terkunci — siap dijalani!</div>
+      <h2 style="margin-top:14px; font-size:16px;">Rencana Perjalanan</h2>
+      <div class="muted" id="itinMeta"></div>
+      <div class="timeline" id="itinList"></div>
+      <button class="btn ghost" onclick="go('v-room')">Kembali ke Room</button>
+    </div>
+
+    <!-- LIVE -->
+    <div class="view" id="v-live">
+      <h2>Live Location</h2>
+      <div class="muted">Update berkala · sepenuhnya atas persetujuan anggota.</div>
+      <div class="map" id="map"></div>
+      <div class="row" style="justify-content:space-between; margin-top:10px;">
+        <span class="muted">Ping berikutnya</span><span class="timer" id="nextPing">18:30</span>
+      </div>
+      <div class="card"><div id="liveList"></div>
+        <div id="liveHint" class="empty" style="padding:10px 0 0;"></div></div>
+      <button class="btn ghost small" style="margin-top:10px;" onclick="simLost()">Simulasi: 1 anggota hilang sinyal</button>
+    </div>
+
+    <!-- TRIP STORY -->
+    <div class="view" id="v-gal">
+      <h2>Trip Story</h2>
+      <div class="muted" id="storySummary">—</div>
+      <div class="sortbar" id="dayChips" style="margin-top:12px;"></div>
+      <div id="activeDayLbl" class="muted" style="margin-top:4px;"></div>
+      <div id="storyList"></div>
+      <div class="row" style="gap:8px; margin-top:14px;">
+        <div class="gbtn gcam" onclick="addPhoto('cam')">📷 Kamera Trippy</div>
+        <div class="gbtn gadd" onclick="addPhoto('add')">➕ dari Galeri</div>
+      </div>
+    </div>
+
+    <!-- ROMBONGAN -->
+    <div class="view" id="v-mem">
+      <h2>Rombongan</h2>
+      <div class="card"><div id="memList2"></div></div>
+      <button class="btn small ghost" style="margin-top:12px; width:100%;" onclick="inviteMock2()">+ Undang (mock)</button>
+    </div>
+
+    <button class="addbtn" onclick="openAdd()" title="Usulkan tempat">+</button>
+    <div class="toast" id="toast"></div>
+    <div class="nav" id="nav" style="display:none;">
+      <button class="active" onclick="go('v-room');setNav(this)"><span class="ic">🗺️</span>Planner</button>
+      <button onclick="go('v-live');setNav(this)"><span class="ic">📍</span>Live</button>
+      <button onclick="go('v-gal');setNav(this)"><span class="ic">🖼️</span>Gallery</button>
+      <button onclick="go('v-mem');setNav(this)"><span class="ic">👥</span>Rombongan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AV = ['#ff7a45','#ffb35c','#36d399','#7aa2ff','#c084fc','#f472b6'];
+const NAMES = ['Sari','Budi','Dewi','Andra','Maya'];
+const EMO = ['🏞️','🏛️','🍜','🌅','🎡','⛩️','📸','🌃'];
+let state = {
+  trip:{name:'',dest:'',date:''},
+  me:{name:'Gilang (Ketua)', initial:'G', color:AV[0], ketua:true},
+  members:[],
+  places:[],
+  sortBy:'rating',
+  locked:false,
+  lockedOrder:[]
+};
+const SUGG = [
+  {nm:'Malioboro', open:'10:00–22:00', openMin:600, dur:'15 mnt', rating:4.5, distance:0.8},
+  {nm:'Candi Prambanan', open:'06:00–17:30', openMin:360, dur:'45 mnt', rating:4.7, distance:17},
+  {nm:'Taman Sari', open:'08:00–16:00', openMin:480, dur:'30 mnt', rating:4.3, distance:2.1},
+  {nm:'Kopi Joss Paguhan', open:'19:00–01:00', openMin:1140, dur:'20 mnt', rating:4.6, distance:1.5},
+  {nm:'Keraton Yogyakarta', open:'08:30–14:00', openMin:510, dur:'40 mnt', rating:4.4, distance:1.2}
+];
+let pseq=0;
+
+function go(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const roomCtx=['v-room','v-itin','v-live','v-gal','v-mem'];
+  document.getElementById('nav').style.display = roomCtx.includes(id) ? 'flex':'none';
+  if(id==='v-room'){renderRoom();}
+  if(id==='v-mem'){renderMem2();}
+  if(id==='v-gal'){ if(!days.length) buildDaysFromItinerary(); renderGal(); }
+  if(id==='v-live'){renderLive();}
+}
+function setNav(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
+function toast(m){const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600);}
+
+function createRoom(){
+  const n=document.getElementById('tripName').value||'Trip Tanpa Nama';
+  const d=document.getElementById('tripDest').value||'—';
+  const dt=document.getElementById('tripDate').value||'—';
+  state.trip={name:n,dest:d,date:dt};
+  state.members=[{...state.me}];
+  document.getElementById('roomName').textContent=n;
+  document.getElementById('roomMeta').textContent=`${d} · ${dt}`;
+  renderRoom(); go('v-room');
+}
+function inviteMock(){
+  const used=new Set(state.members.map(m=>m.name));
+  const avail=NAMES.filter(x=>!used.has(x));
+  if(!avail.length){toast('Rombongan penuh (mock)');return;}
+  const nm=avail[Math.floor(Math.random()*avail.length)];
+  const c=AV[state.members.length % AV.length];
+  state.members.push({name:nm, initial:nm[0], color:c, ketua:false, pending:true, lastSeen:'baru', lost:false});
+  renderRoom(); toast(nm+' diundang — menunggu konfirmasi');
+}
+function inviteMock2(){inviteMock();}
+function acceptMember(n){
+  const m=state.members.find(x=>x.name===n); if(!m||!m.pending)return;
+  m.pending=false; renderRoom(); renderMem2(); toast('✅ '+m.name+' bergabung');
+}
+function memTag(m){
+  if(m.ketua) return '<span class="tag">KETUA</span>';
+  if(m.pending) return '<span class="tag pend">Pending</span><button class="acceptbtn" data-n="'+m.name+'">Terima</button>';
+  return '<span class="tag on">Anggota</span>';
+}
+function renderMem(){
+  const ml=document.getElementById('memList'); ml.innerHTML='';
+  state.members.forEach(m=>{
+    const d=document.createElement('div'); d.className='mem';
+    d.innerHTML=`<div class="avatar" style="background:${m.color}">${m.initial}</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:14px">${m.name}</div></div>${memTag(m)}`;
+    if(m.pending){ d.querySelector('.acceptbtn').onclick=()=>acceptMember(m.name); }
+    ml.appendChild(d);
+  });
+}
+function renderMem2(){
+  const ml=document.getElementById('memList2'); ml.innerHTML='';
+  state.members.forEach(m=>{
+    const d=document.createElement('div'); d.className='mem';
+    d.innerHTML=`<div class="avatar" style="background:${m.color}">${m.initial}</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:14px">${m.name}</div></div>${memTag(m)}`;
+    if(m.pending){ d.querySelector('.acceptbtn').onclick=()=>acceptMember(m.name); }
+    ml.appendChild(d);
+  });
+}
+function sortedPlaces(){
+  const arr=[...state.places];
+  if(state.sortBy==='distance') arr.sort((a,b)=>a.distance-b.distance);
+  else if(state.sortBy==='open') arr.sort((a,b)=>a.openMin-b.openMin);
+  else arr.sort((a,b)=>b.rating-a.rating);
+  return arr;
+}
+function setSort(s){ state.sortBy=s; renderRoom(); }
+function renderRoom(){
+  document.getElementById('memCount').textContent=state.members.length;
+  renderMem();
+  document.getElementById('sortLabel').textContent =
+    state.sortBy==='distance'?'By Jarak':state.sortBy==='open'?'By Jam Buka':'By Rating';
+  document.querySelectorAll('.sortbtn').forEach(b=>b.classList.toggle('on', b.dataset.s===state.sortBy));
+  const pl=document.getElementById('placeList'); pl.innerHTML='';
+  if(!state.places.length){
+    pl.innerHTML='<div class="empty"><span class="big">🗺️</span>Belum ada usulan tempat.<br>Ketuk tombol <b>+</b> untuk usulkan yang pertama.</div>';
+  }else{
+    sortedPlaces().forEach(p=>{
+      const c=document.createElement('div'); c.className='place';
+      const voters=[...p.interested];
+      const mine=p.interested.has(state.me.name);
+      c.innerHTML=`<div class="top"><div><div class="nm">${p.nm}</div>
+          <div class="meta">🕐 ${p.open} · ⏱️ ${p.dur} · 📍 ${p.distance} km · ⭐ ${p.rating}</div></div>
+        <span class="pill">${p.interested.size} pemilih</span></div>
+        <button class="intbtn ${mine?'on':''}">${mine?'✓ Tertarik':'Saya tertarik'}</button>
+        <div class="voters">${voters.length?voters.join(', '):'belum ada yang tertarik'}</div>`;
+      c.querySelector('.intbtn').onclick=()=>toggleInterest(p.id);
+      pl.appendChild(c);
+    });
+  }
+  const lw=document.getElementById('lockWrap'); const ig=document.getElementById('itinGate');
+  if(state.locked){
+    lw.innerHTML='';
+    ig.innerHTML=`<div class="banner">✓ Itinerary sudah dikunci (${state.lockedOrder.length} tempat)</div>
+      <button class="btn small" style="margin-top:10px" onclick="go('v-itin')">Lihat Itinerary</button>`;
+  }else{
+    ig.innerHTML='';
+    if(state.places.length){
+      lw.innerHTML=`<button class="btn lockbtn" style="margin-top:14px" onclick="lockItinerary()">Kunci Itinerary (Ketua)</button>`;
+    }else{
+      lw.innerHTML='<div class="empty" style="padding:14px 0;">Usulkan minimal 1 tempat sebelum mengunci.</div>';
+    }
+  }
+}
+function toggleInterest(id){
+  const p=state.places.find(x=>x.id===id); if(!p)return;
+  if(p.interested.has(state.me.name)) p.interested.delete(state.me.name); else p.interested.add(state.me.name);
+  renderRoom();
+}
+function openAdd(){ renderSuggest(); go('v-add'); }
+function renderSuggest(){
+  const sl=document.getElementById('suggList'); sl.innerHTML='';
+  SUGG.forEach(s=>{
+    const d=document.createElement('div'); d.className='sugg';
+    d.innerHTML=`<div class="nm" style="font-weight:700">${s.nm}</div><div class="meta">🕐 ${s.open} · ⏱️ ${s.dur} · 📍 ${s.distance} km · ⭐ ${s.rating}</div>`;
+    d.onclick=()=>addPlace(s.nm,s.open,s.dur,s.openMin,s.rating,s.distance);
+    sl.appendChild(d);
+  });
+}
+function addPlace(nm,open,dur,openMin,rating,distance){
+  if(state.places.some(p=>p.nm.toLowerCase()===String(nm).toLowerCase())){ toast(nm+' sudah diusulkan'); renderRoom(); go('v-room'); return; }
+  const id='p'+(++pseq);
+  state.places.push({id,nm,open,dur,openMin:openMin||600,rating:rating||4.0,distance:distance||1,interested:new Set([state.me.name])});
+  renderRoom(); go('v-room'); toast(nm+' ditambah');
+}
+function addManual(){
+  const nm=document.getElementById('pName').value; if(!nm){toast('Isi nama tempat');return;}
+  const om=parseOpen(document.getElementById('pOpen').value);
+  addPlace(nm, document.getElementById('pOpen').value||'—', document.getElementById('pDur').value||'—', om, 4.0, 1);
+  document.getElementById('pName').value='';document.getElementById('pOpen').value='';document.getElementById('pDur').value='';
+}
+function parseOpen(s){ if(!s) return 600; const m=s.match(/(\d{1,2}):(\d{2})/); return m? (+m[1])*60+(+m[2]) : 600; }
+function lockItinerary(){
+  state.lockedOrder = sortedPlaces().map(p=>p.id);
+  state.locked=true;
+  const base=9*60; const list=document.getElementById('itinList'); list.innerHTML='';
+  document.getElementById('itinMeta').textContent=`${state.trip.dest} · ${state.lockedOrder.length} tempat · urut ${state.sortBy}`;
+  state.lockedOrder.forEach((id,i)=>{
+    const p=state.places.find(x=>x.id===id);
+    const t=base+i*90; const hh=String(Math.floor(t/60)).padStart(2,'0'); const mm=String(t%60).padStart(2,'0');
+    const d=document.createElement('div'); d.className='tl-item';
+    d.innerHTML=`<div class="tm">${hh}:${mm}</div><div><div class="tt">${p.nm}</div><div class="td">🕐 ${p.open} · ⏱️ ${p.dur} · ${p.interested.size} pemilih</div></div>`;
+    list.appendChild(d);
+  });
+  go('v-itin'); toast('Itinerary dikunci');
+}
+// LIVE
+function renderLive(){
+  const map=document.getElementById('map'); map.innerHTML='';
+  const pts=[{x:28,y:35},{x:62,y:55},{x:45,y:70},{x:75,y:30},{x:38,y:50}];
+  state.members.forEach((m,i)=>{
+    const p=document.createElement('div'); p.className='ping'+(m.lost?' lost':'');
+    const c=m.lost?'var(--bad)':m.color;
+    p.style.left=pts[i%pts.length].x+'%'; p.style.top=pts[i%pts.length].y+'%';
+    p.innerHTML=`<div class="dot" style="background:${c}"></div><div class="lbl">${m.name.split(' ')[0]}</div>`;
+    map.appendChild(p);
+  });
+  const ll=document.getElementById('liveList'); ll.innerHTML='';
+  state.members.forEach(m=>{
+    const d=document.createElement('div'); d.className='memstat';
+    d.innerHTML=`<div class="avatar" style="background:${m.color}">${m.initial}</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:14px">${m.name}</div>
+      <div class="muted" style="font-size:12px">${m.lost?'Sinyal hilang':(m.pending?'Belum gabung':'Last ping '+m.lastSeen)}</div></div>
+      ${m.lost?'<span class="badge-lost">LOST</span>':(m.pending?'<span class="badge-ok" style="opacity:.5">—</span>':'<span class="badge-ok">OK</span>')}`;
+    ll.appendChild(d);
+  });
+  const hint=document.getElementById('liveHint');
+  hint.textContent = state.members.length<2 ? 'Undang rombongan untuk melihat posisi mereka.' :
+                     state.members.filter(m=>m.pending).length ? 'Beberapa anggota masih pending.' : '';
+}
+function simLost(){
+  const m=state.members.find(x=>!x.ketua && !x.lost && !x.pending);
+  if(!m){toast('Tidak ada anggota aktif');return;}
+  m.lost=true; renderLive();
+  toast('⚠ Notif: '+m.name+' hilang sinyal');
+}
+// TRIP STORY
+let days=[]; // {name, loc, photos:[]}
+let activeDay=0;
+function buildDaysFromItinerary(){
+  days=[];
+  if(state.locked && state.lockedOrder.length){
+    state.lockedOrder.forEach((id,i)=>{
+      const p=state.places.find(x=>x.id===id);
+      days.push({name:'Day '+(i+1), loc:p.nm, photos:[]});
+    });
+  }
+}
+function addPhoto(src){
+  if(!days.length){ buildDaysFromItinerary(); }
+  if(!days.length){
+    days.push({name:'Day 1', loc:'Trip', photos:[]});
+    toast('Belum ada itinerary — foto masuk Day 1');
+  }
+  const e=EMO[Math.floor(Math.random()*EMO.length)];
+  const c=AV[Math.floor(Math.random()*AV.length)];
+  const t=days[activeDay];
+  t.photos.push({emoji:e,color:c,by:state.me.name.split(' ')[0]});
+  renderGal();
+  toast('📸 Masuk ke '+t.name+' · '+t.loc);
+}
+function setActiveDay(i){ activeDay=i; renderGal(); }
+function renderGal(){
+  document.getElementById('storySummary').textContent =
+    days.length ? state.trip.name+' · '+days.length+' hari · '+days.reduce((a,d)=>a+d.photos.length,0)+' foto' : 'Album: —';
+  // day chips
+  const chips=document.getElementById('dayChips'); chips.innerHTML='';
+  if(days.length){
+    days.forEach((d,i)=>{
+      const b=document.createElement('button');
+      b.className='sortbtn'+(i===activeDay?' on':'');
+      b.textContent='📍 '+d.name;
+      b.onclick=()=>setActiveDay(i);
+      chips.appendChild(b);
+    });
+  }
+  document.getElementById('activeDayLbl').textContent = days.length ? ('Menambah foto ke: '+days[activeDay].name+' · '+days[activeDay].loc) : '';
+  const sl=document.getElementById('storyList'); sl.innerHTML='';
+  if(!days.length){
+    sl.innerHTML='<div class="empty" style="padding:20px 0;"><span class="big">🖼️</span>Belum ada foto.<br>Tambah lewat Kamera Trippy atau dari Galeri.</div>'; return;
+  }
+  days.forEach((d,di)=>{
+    const bl=document.createElement('div'); bl.className='dayblock';
+    const locTag = (state.locked && di===activeDay) ? '<span class="sdaytag">dari itinerary</span>' : '';
+    bl.innerHTML=`<div class="dhead"><span class="dname">${d.name}${locTag}</span><span class="dloc">📍 ${d.loc}</span><span class="dcount">📸 ${d.photos.length} foto</span></div>`;
+    const g=document.createElement('div'); g.className='galgrid';
+    if(!d.photos.length){
+      g.innerHTML='<div class="empty" style="grid-column:1/-1; padding:12px 0;">Belum ada foto di hari ini.</div>';
+    }else{
+      d.photos.forEach(p=>{
+        const tile=document.createElement('div'); tile.className='tile'; tile.style.background=p.color;
+        tile.innerHTML=p.emoji+'<span class="by">'+p.by+'</span>';
+        g.appendChild(tile);
+      });
+    }
+    bl.appendChild(g);
+    sl.appendChild(bl);
+  });
+}
+renderRoom(); renderGal();
+</script>
+</body>
+</html>
