@@ -293,11 +293,20 @@
      v=b = DEFAULT (pain/emotional) — "stop being the stressed organizer"
      v=a = neutral/feature ("travel planning app") — untuk distribusi ke komunitas travel
      Distribusi: Instagram/story -> B (default, tanpa param), komunitas travel -> ?v=a
-     src = pelacakan sumber (mis. ?src=ig, ?src=travel-comm) */
+     src = pelacakan sumber (mis. ?src=ig, ?src=travel-comm, atau UTM: ?utm_source=ig_story&utm_medium=social) */
   const params = new URLSearchParams(location.search);
   let VARIANT = params.get('v');
   if(VARIANT!=='a' && VARIANT!=='b'){ VARIANT = 'b'; } // B is default
-  const SRC = params.get('src') || '';
+  // src dari ?src=, atau UTM standar ?utm_source= / ?utm_campaign=
+  const SRC = params.get('src')
+          || params.get('utm_source')
+          || (params.get('utm_campaign') ? 'camp:'+params.get('utm_campaign') : '')
+          || '';
+  const UTM = {
+    source:   params.get('utm_source')   || '',
+    medium:   params.get('utm_medium')   || '',
+    campaign: params.get('utm_campaign') || ''
+  };
   document.getElementById('vtag').textContent = 'variant: '+VARIANT.toUpperCase()+(SRC?' · src: '+SRC:'');
 
   const COPY = {
@@ -399,7 +408,7 @@
   }
 
   async function finish(){
-    currentEntry = {...survey, v:VARIANT, src:SRC, ts:Date.now()};
+    currentEntry = {...survey, v:VARIANT, src:SRC, utm_source:UTM.source, utm_medium:UTM.medium, utm_campaign:UTM.campaign, ts:Date.now()};
     const list = getList();
     if(list.some(x=>x.email===currentEntry.email)){ document.getElementById('sfinish').classList.add('show'); document.getElementById('rank').textContent=list.findIndex(x=>x.email===currentEntry.email)+1; return; }
     if(FORMSPREE_ENDPOINT){ postToFormspree(currentEntry); } // async, fire-and-forget
