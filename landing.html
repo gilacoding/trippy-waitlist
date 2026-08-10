@@ -227,6 +227,7 @@
     <div class="wl-wrap">
       <h2 style="font-size:24px; text-align:center;">Bantu kami membuat Trippi.</h2>
       <p class="sub" style="text-align:center; margin-bottom:16px;">Kami masih awal. Masukkan email, bantu bentuk aplikasinya.</p>
+      <div id="collectBanner" style="display:none; background:rgba(255,179,92,.12); border:1px solid rgba(255,179,92,.4); color:var(--accent2); border-radius:12px; padding:9px 12px; font-size:12.5px; margin-bottom:14px; text-align:center;"></div>
       <form class="wl-form" id="wlForm" onsubmit="return submitEmail(event)">
         <input id="email" type="email" placeholder="email kamu@contoh.com" required>
         <button type="submit">Bantu Kami</button>
@@ -326,9 +327,11 @@
   }
 
   /* ===== WAITLIST + SURVEY + EARLY TESTER =====
-     Isi FORMSPREE_ENDPOINT (formspree.io, gratis) untuk koleksi email beneran.
-     Kosong -> mock (localStorage) untuk testing.
-     Metric yang diincar: visitor->email (5-10%), email->survey selesai, jumlah q2="Saya". */
+     ISI 1 BARIS DI BAWAH untuk koleksi email beneran (gratis, no-code):
+       1) daftar di https://formspree.io  ->  buat form  ->  copy URL "https://formspree.io/f/xxxxxxx"
+       2) paste ke FORMSPREE_ENDPOINT di bawah.
+     Kosong -> mode MOCK: email cuma tersimpan di browser pengunjung (owner TIDAK dapat apa-apa).
+     Mode ini OTOMATIS menampilkan banner kuning "belum mengumpulkan" di atas form. */
   const FORMSPREE_ENDPOINT = "";
   const STORE_KEY = "trippy_wl_v3";
   let survey = {email:'', q1:'', q2:'', q3:''};
@@ -337,6 +340,18 @@
   function getList(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"[]"); }catch(e){ return []; } }
   function refreshCount(){ document.getElementById('wlCount').textContent = getList().length; }
   refreshCount();
+
+  // owner-facing banner: only shows when NOT collecting (so you're never fooled)
+  (function(){
+    const b = document.getElementById('collectBanner');
+    if(!b) return;
+    if(!FORMSPREE_ENDPOINT){
+      b.style.display = 'block';
+      b.textContent = '⚠️ Mode mock: email belum terkumpul ke owner. Isi FORMSPREE_ENDPOINT di landing.html untuk mulai mengumpulkan.';
+    } else {
+      b.style.display = 'none';
+    }
+  })();
 
   function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 
