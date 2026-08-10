@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trippy — Buat kamu yang selalu ngatur liburan grup</title>
+<title>Trippi — Buat kamu yang selalu ngatur liburan grup</title>
 <style>
   :root{
     --bg:#0d0f14; --bg2:#12151c; --card:#1a1e27; --card2:#222732;
@@ -124,8 +124,8 @@
 <body>
 <div class="wrap">
   <nav>
-    <div class="brand"><span class="dot"></span>Trippy</div>
-    <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Gabung Waitlist</button>
+    <div class="brand"><span class="dot"></span>Trippi</div>
+    <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Bantu Kami</button>
   </nav>
 
   <section class="hero">
@@ -175,10 +175,10 @@
   </section>
 
   <section class="sec">
-    <h2>Sebelum vs dengan Trippy</h2>
+    <h2>Sebelum vs dengan Trippi</h2>
     <div class="chaos">
       <div class="ccard before">
-        <div class="ch">SEBELUM TRIPPY</div>
+        <div class="ch">SEBELUM TRIPPI</div>
         <div class="chat"><b>Kamu:</b> "Besok kita kemana?"</div>
         <div class="chat"><b>A:</b> "Jam berapa kumpul?"</div>
         <div class="chat"><b>B:</b> "Yang lain mau apa?"</div>
@@ -186,7 +186,7 @@
       </div>
       <div class="arr">→</div>
       <div class="ccard after">
-        <div class="ch">DENGAN TRIPPY</div>
+        <div class="ch">DENGAN TRIPPI</div>
         <ul class="afterlist">
           <li><span class="ck">✓</span> Trip Bali — 1 room</li>
           <li><span class="ck">✓</span> 8 tempat usulan</li>
@@ -198,7 +198,7 @@
   </section>
 
   <section class="sec">
-    <h2>Gimana Trippy beda?</h2>
+    <h2>Gimana Trippi beda?</h2>
     <div class="diff">
       <div class="drow"><div class="ic">🗺️</div><div><h4>Trip Room, bukan grup chat</h4><p>Keputusan terpusat di satu tempat — bukan 50 pesan "besok kemana?".</p></div></div>
       <div class="drow"><div class="ic">🔗</div><div><h4>Stay Connected</h4><p>Posisi rombongan terlihat supaya nggak ada yang kehilangan grup. Notif cuma kalau ada yang putus sinyal.</p></div></div>
@@ -211,7 +211,7 @@
     <p class="sub">Setelah trip, foto jadi cerita per hari &amp; lokasi. Alasan kamu balik lagi ke sini.</p>
     <div class="story">
       <div class="copy">
-        <p>Orang install Trippy <b style="color:var(--txt)">sebelum</b> trip buat ngatur rencana.</p>
+        <p>Orang install Trippi <b style="color:var(--txt)">sebelum</b> trip buat ngatur rencana.</p>
         <p>Setelah trip, <b style="color:var(--txt)">cerita mereka ada di sini</b> — itu yang bikin mereka balik lagi.</p>
       </div>
       <div class="story-prev">
@@ -225,11 +225,11 @@
 
   <section class="sec" id="waitlist">
     <div class="wl-wrap">
-      <h2 style="font-size:24px; text-align:center;">Jadi yang pertama coba.</h2>
-      <p class="sub" style="text-align:center; margin-bottom:16px;">Gratis masuk waitlist. Kami kabari kalau live.</p>
+      <h2 style="font-size:24px; text-align:center;">Bantu kami membuat Trippi.</h2>
+      <p class="sub" style="text-align:center; margin-bottom:16px;">Kami masih awal. Masukkan email, bantu bentuk aplikasinya.</p>
       <form class="wl-form" id="wlForm" onsubmit="return submitEmail(event)">
         <input id="email" type="email" placeholder="email kamu@contoh.com" required>
-        <button type="submit">Gabung</button>
+        <button type="submit">Bantu Kami</button>
       </form>
       <div class="wl-msg" id="wlMsg"></div>
 
@@ -264,8 +264,8 @@
         </div>
         <div class="sfinish" id="sfinish">
           <div class="big">🎉</div>
-          <div style="font-weight:800; font-size:16px; margin-top:6px;">Kamu #<span id="rank">?</span> di waitlist!</div>
-          <div class="muted" style="color:var(--mut); font-size:13px; margin-top:4px;">Kami kabari kalau Trippy bisa dipakai.</div>
+          <div style="font-weight:800; font-size:16px; margin-top:6px;">Kamu #<span id="rank">?</span> yang bantu kami!</div>
+          <div class="muted" style="color:var(--mut); font-size:13px; margin-top:4px;">Kami kabari kalau Trippi bisa dicoba.</div>
           <div class="tester" id="tester">
             <div class="q-title">Mau jadi early tester?</div>
             <div class="opts">
@@ -282,7 +282,7 @@
   </section>
 
   <footer>
-    Trippy — Fase 0 waitlist (validasi kebutuhan). Belum produk rilis.<br>
+    Trippi — Fase 0 (validasi kebutuhan). Masih dibangun bareng kamu.<br>
     <span class="vtag" id="vtag"></span>
   </footer>
 </div>
@@ -310,7 +310,7 @@
     b:{
       pill:'🚀 Khusus buat kamu yang selalu ngatur liburan',
       h1:'Liburan bareng teman, <span class="grad">tanpa debat itinerary</span> &amp; chat berantakan.',
-      lead:'Trippy bantu kamu merencanakan, menjalani, dan menyimpan cerita perjalanan grup — di satu Trip Room.',
+      lead:'Trippi bantu kamu merencanakan, menjalani, dan menyimpan cerita perjalanan grup — di satu Trip Room.',
       pains:['Itinerary tersebar di banyak chat','Keputusan lambat &amp; debat terus','Foto tercecer, hilang setelah pulang'],
       target:'Buat kamu yang selalu jadi orang yang ditanya: "besok kita kemana?"'
     }
