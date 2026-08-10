@@ -332,7 +332,7 @@
        2) paste ke FORMSPREE_ENDPOINT di bawah.
      Kosong -> mode MOCK: email cuma tersimpan di browser pengunjung (owner TIDAK dapat apa-apa).
      Mode ini OTOMATIS menampilkan banner kuning "belum mengumpulkan" di atas form. */
-  const FORMSPREE_ENDPOINT = "";
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xqpzprnz";
   const STORE_KEY = "trippy_wl_v3";
   let survey = {email:'', q1:'', q2:'', q3:''};
   let currentEntry = null;
@@ -386,16 +386,23 @@
   function checkComplete(){
     if(survey.q1 && survey.q2 && survey.q3){ finish(); }
   }
+  async function postToFormspree(data){
+    if(!FORMSPREE_ENDPOINT) return;
+    try{
+      const r = await fetch(FORMSPREE_ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+        body: JSON.stringify(data)
+      });
+      if(!r.ok) throw new Error('Formspree HTTP '+r.status);
+    }catch(e){ console.warn('Formspree post failed:', e); }
+  }
+
   async function finish(){
     currentEntry = {...survey, v:VARIANT, src:SRC, ts:Date.now()};
     const list = getList();
     if(list.some(x=>x.email===currentEntry.email)){ document.getElementById('sfinish').classList.add('show'); document.getElementById('rank').textContent=list.findIndex(x=>x.email===currentEntry.email)+1; return; }
-    if(FORMSPREE_ENDPOINT){
-      try{
-        const r = await fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(currentEntry)});
-        if(!r.ok) throw new Error('fail');
-      }catch(e){ /* fallthrough to local store so test works */ }
-    }
+    if(FORMSPREE_ENDPOINT){ postToFormspree(currentEntry); } // async, fire-and-forget
     list.push(currentEntry); localStorage.setItem(STORE_KEY, JSON.stringify(list)); refreshCount();
     document.getElementById('rank').textContent = list.length;
     document.getElementById('sfinish').classList.add('show');
@@ -413,6 +420,7 @@
       const list = getList();
       const idx = list.findIndex(x=>x.email===currentEntry.email);
       if(idx>=0){ list[idx].tester = opt.dataset.v; localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+      postToFormspree(list[idx]); // re-send updated entry so tester answer is captured
       const note = document.getElementById('testerNote');
       if(opt.dataset.v==='Sering mengatur'){ note.textContent='🚀 Mantap — kami akan hubungi kamu paling awal untuk interview.'; }
       else if(opt.dataset.v==='Ikut mencoba'){ note.textContent='👍 Oke, kami kabari kalau beta dibuka.'; }
