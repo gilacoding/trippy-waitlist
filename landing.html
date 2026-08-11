@@ -275,6 +275,7 @@
               <div class="opt" data-v="Tidak dulu">Tidak dulu</div>
             </div>
             <div class="tester-note" id="testerNote"></div>
+            <a href="#" id="skipTester" style="display:inline-block; margin-top:8px; font-size:11.5px; color:var(--mut); text-decoration:underline;">Lewati</a>
           </div>
         </div>
       </div>
@@ -395,8 +396,12 @@
   function checkComplete(){
     if(survey.q1 && survey.q2 && survey.q3){ finish(); }
   }
+  // guard: pastikan TEPAT SATU POST per visitor (cegah duplicate entry di Formspree)
+  let postedOnce = false;
+  let finished = false;
   async function postToFormspree(data){
-    if(!FORMSPREE_ENDPOINT) return;
+    if(!FORMSPREE_ENDPOINT || postedOnce) return;
+    postedOnce = true;
     try{
       const r = await fetch(FORMSPREE_ENDPOINT,{
         method:'POST',
@@ -404,17 +409,30 @@
         body: JSON.stringify(data)
       });
       if(!r.ok) throw new Error('Formspree HTTP '+r.status);
-    }catch(e){ console.warn('Formspree post failed:', e); }
+    }catch(e){ console.warn('Formspree post failed:', e); postedOnce = false; } // allow retry on failure
   }
 
   async function finish(){
-    currentEntry = {...survey, v:VARIANT, src:SRC, utm_source:UTM.source, utm_medium:UTM.medium, utm_campaign:UTM.campaign, ts:Date.now()};
+    if(finished) return; // anti-double-call
+    finished = true;
+    currentEntry = {...survey, v:VARIANT, src:SRC, utm_source:UTM.source, utm_medium:UTM.medium, utm_campaign:UTM.campaign, tester:null, ts:Date.now()};
     const list = getList();
     if(list.some(x=>x.email===currentEntry.email)){ document.getElementById('sfinish').classList.add('show'); document.getElementById('rank').textContent=list.findIndex(x=>x.email===currentEntry.email)+1; return; }
-    if(FORMSPREE_ENDPOINT){ postToFormspree(currentEntry); } // async, fire-and-forget
     list.push(currentEntry); localStorage.setItem(STORE_KEY, JSON.stringify(list)); refreshCount();
     document.getElementById('rank').textContent = list.length;
     document.getElementById('sfinish').classList.add('show');
+    // TIDAK auto-POST di sini. POST TEPAT 1x saat tester dipilih atau "Lewati" diklik,
+    // supaya field `tester` ikut terkirim dalam 1 row yang sama.
+  }
+
+  // update entry lokal + kirim TEPAT 1x POST final (sudah include tester)
+  function sendEntryWithTester(value){
+    if(!currentEntry) return;
+    currentEntry.tester = value;
+    const list = getList();
+    const idx = list.findIndex(x=>x.email===currentEntry.email);
+    if(idx>=0){ list[idx].tester = value; localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+    postToFormspree(currentEntry); // guard di dalam cegah dobel
   }
 
   // early tester
@@ -424,17 +442,22 @@
       if(!currentEntry) return;
       testerOpts.forEach(o=>o.classList.remove('on'));
       opt.classList.add('on');
-      currentEntry.tester = opt.dataset.v;
-      // update stored entry
-      const list = getList();
-      const idx = list.findIndex(x=>x.email===currentEntry.email);
-      if(idx>=0){ list[idx].tester = opt.dataset.v; localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
-      postToFormspree(list[idx]); // re-send updated entry so tester answer is captured
+      // update entry lokal + kirim 1x POST final (include tester) — guard cegah dobel
+      sendEntryWithTester(opt.dataset.v);
       const note = document.getElementById('testerNote');
       if(opt.dataset.v==='Sering mengatur'){ note.textContent='🚀 Mantap — kami akan hubungi kamu paling awal untuk interview.'; }
       else if(opt.dataset.v==='Ikut mencoba'){ note.textContent='👍 Oke, kami kabari kalau beta dibuka.'; }
       else { note.textContent='Siap, terima kasih!'; }
     });
+  });
+  // "Lewati" = user skip tester -> tetap kirim 1x POST (tester:null) biar ga dobel
+  const skipTester = document.getElementById('skipTester');
+  if(skipTester){ skipTester.addEventListener('click', ()=>{ sendEntryWithTester(null); document.getElementById('testerNote').textContent='Siap, terima kasih!'; skipTester.style.display='none'; }); }
+
+  // anti-double-submit: disable email button saat diproses
+  document.getElementById('wlForm').addEventListener('submit', (e)=>{
+    const btn = e.target.querySelector('button[type=submit]');
+    if(btn){ btn.disabled = true; }
   });
 </script>
 </body>
