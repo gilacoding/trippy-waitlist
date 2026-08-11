@@ -226,13 +226,14 @@
   <section class="sec" id="waitlist">
     <div class="wl-wrap">
       <h2 style="font-size:24px; text-align:center;">Bantu kami membuat Trippi.</h2>
-      <p class="sub" style="text-align:center; margin-bottom:16px;">Kami masih awal. Masukkan email, bantu bentuk aplikasinya.</p>
+      <p class="sub" style="text-align:center; margin-bottom:16px;">Kami masih awal. Isi email kamu, lalu <b>klik tombol di bawah</b> untuk isi survey singkat (3 pertanyaan, 1 menit).</p>
       <div id="collectBanner" style="display:none; background:rgba(255,179,92,.12); border:1px solid rgba(255,179,92,.4); color:var(--accent2); border-radius:12px; padding:9px 12px; font-size:12.5px; margin-bottom:14px; text-align:center;"></div>
       <form class="wl-form" id="wlForm" onsubmit="return submitEmail(event)">
-        <input id="email" type="email" placeholder="email kamu@contoh.com" required>
-        <button type="submit">Bantu Kami</button>
+        <input id="email" type="email" placeholder="ketik email kamu di sini" aria-label="email" required>
+        <button type="submit">Gabung &amp; Isi Survey →</button>
       </form>
       <div class="wl-msg" id="wlMsg"></div>
+      <p class="muted" style="color:var(--mut); font-size:12px; text-align:center; margin-top:10px;">👇 Klik tombol di atas setelah mengisi email. Gratis &amp; tanpa spam — kami cuma kabari kalau Trippi bisa dicoba.</p>
 
       <div class="survey" id="survey">
         <div class="sintro">Terima kasih! Bantu kami pahami kebutuhanmu <b>👋</b></div>
