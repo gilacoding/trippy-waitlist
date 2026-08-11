@@ -112,7 +112,7 @@ def main():
         # tulis pakai kolom EXPECTED (urutan rapi) + _date kalau ada
         cols = [c for c in EXPECTED]
         # tambah kolom formspree lain yg berguna
-        extra = [k for k in deduped[0].keys() if k.lower().startswith("_") and k not in cols]
+        extra = [k for k in deduped[0].keys() if k and k.lower().startswith("_") and k not in cols]
         cols = cols + extra
         with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
