@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trippi — Flow Map</title>
+<style>
+  :root{
+    --bg:#0e1014; --card:#171b22; --card2:#1d222b; --line:#2a313c;
+    --txt:#e8ecf2; --mut:#8b95a5; --acc:#ff9b3d; --acc2:#ffb85c;
+    --grn:#37d39b; --blu:#5aa9ff; --vio:#b78bff; --pnk:#ff6f9c;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; padding:28px 18px 60px;}
+  .head{max-width:1080px; margin:0 auto 26px;}
+  .head h1{font-size:26px; margin:0 0 6px; letter-spacing:-.3px;}
+  .head p{color:var(--mut); margin:0; font-size:14px;}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:12.5px; color:var(--mut);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:11px; height:11px; border-radius:3px; display:inline-block;}
+  .wrap{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;}
+  .node{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 16px; position:relative;}
+  .node h3{margin:0 0 4px; font-size:15px;}
+  .node .k{font-size:11px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px;}
+  .node .d{font-size:12.5px; color:var(--mut); margin-top:7px;}
+  .node .pill{display:inline-block; font-size:10.5px; padding:2px 7px; border-radius:999px; margin-top:9px; font-weight:600;}
+  .pill.on{background:rgba(55,211,155,.14); color:var(--grn);}
+  .pill.soon{background:rgba(90,169,255,.14); color:var(--blu);}
+  .pill.idea{background:rgba(183,139,255,.14); color:var(--vio);}
+  .col{border-radius:16px; padding:4px; }
+  .section{max-width:1080px; margin:30px auto 0; display:flex; align-items:center; gap:10px;}
+  .section .bar{height:1px; background:var(--line); flex:1;}
+  .section h2{font-size:14px; color:var(--mut); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin:0;}
+  .arrows{max-width:1080px; margin:18px auto 0; display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--mut);}
+  .arrows .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .arr{color:var(--acc); font-weight:700;}
+  .tag{background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:3px 9px; font-size:12px;}
+  a.back{color:var(--acc2); text-decoration:none; font-size:13px;}
+  .note{max-width:1080px; margin:26px auto 0; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-size:12.5px; color:var(--mut);}
+  .note b{color:var(--txt);}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Trippi — Flow Map</h1>
+    <p>Fondasi navigasi antar page sebelum prototype diklik. Status: <b>ON</b> = sudah ada di mockup · <b>SOON</b> = perlu dibuat · <b>IDEA</b> = ide/validasi.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--grn)"></i> ON (live di trip-planner.html)</span>
+      <span><i class="dot" style="background:var(--blu)"></i> SOON (belum dibuat)</span>
+      <span><i class="dot" style="background:var(--vio)"></i> IDEA (butuh validasi)</span>
+    </div>
+    <p style="margin-top:12px;"><a class="back" href="landing.html">← Landing / Waitlist</a> &nbsp;·&nbsp; <a class="back" href="trip-planner.html">Mockup app →</a></p>
+  </div>
+
+  <!-- ===== A. ONBOARDING / ENTRY ===== -->
+  <div class="section"><div class="bar"></div><h2>A · Masuk & Mulai</h2><div class="bar"></div></div>
+  <div class="wrap">
+    <div class="node">
+      <div class="k">Screen</div><h3>Waitlist</h3>
+      <div class="d">Landing validasi: email → 3 survey → early-tester CTA. (Fase 0)</div>
+      <span class="pill on">ON · landing.html</span>
+    </div>
+    <div class="node">
+      <div class="k">Screen</div><h3>Buat / Gabung Trip Room</h3>
+      <div class="d">Pilih "Buat room baru" atau masuk pakai kode undangan.</div>
+      <span class="pill soon">SOON</span>
+    </div>
+    <div class="node">
+      <div class="k">Screen</div><h3>Undang Member</h3>
+      <div class="d">Share kode/link → member join. Empty state saat belum ada member.</div>
+      <span class="pill soon">SOON</span>
+    </div>
+  </div>
+
+  <!-- ===== B. TRIP ROOM (PILLAR 1) ===== -->
+  <div class="section"><div class="bar"></div><h2>B · Trip Room (Pillar 1)</h2><div class="bar"></div></div>
+  <div class="wrap">
+    <div class="node">
+      <div class="k">Tab 1</div><h3>Trip Room</h3>
+      <div class="d">Usulkan tempat, voting, Ketua kunci itinerary. (sudah ada)</div>
+      <span class="pill on">ON · trip-planner.html</span>
+    </div>
+    <div class="node">
+      <div class="k">Modal</div><h3>Usulkan Tempat</h3>
+      <div class="d">Form usulan: nama, lokasi, catatan. Dedupe nama sama.</div>
+      <span class="pill on">ON</span>
+    </div>
+    <div class="node">
+      <div class="k">State</div><h3>Voting & Sort</h3>
+      <div class="d">Urut by vote. Empty state "Belum ada usulan".</div>
+      <span class="pill on">ON</span>
+    </div>
+    <div class="node">
+      <div class="k">Aksi</div><h3>Ketua Kunci</h3>
+      <div class="d">Ketua kunci pilihan final → jadi itinerary resmi.</div>
+      <span class="pill on">ON</span>
+    </div>
+  </div>
+
+  <!-- ===== C. STAY CONNECTED (PILLAR 2) ===== -->
+  <div class="section"><div class="bar"></div><h2>C · Stay Connected (Pillar 2)</h2><div class="bar"></div></div>
+  <div class="wrap">
+    <div class="node">
+      <div class="k">Tab 2</div><h3>Stay Connected</h3>
+      <div class="d">Ping 30m–1j, notif cuma kalau signal hilang. (sudah ada)</div>
+      <span class="pill on">ON · trip-planner.html</span>
+    </div>
+    <div class="node">
+      <div class="k">State</div><h3>Signal Terputus</h3>
+      <div class="d">Notif "A terputus sejak 14:02" ke member lain.</div>
+      <span class="pill soon">SOON</span>
+    </div>
+    <div class="node">
+      <div class="k">IDEA</div><h3>Offline Mesh</h3>
+      <div class="d">Bluetooth/WiFi Direct tetap nyambung walau no-signal. (validasi Fase 0)</div>
+      <span class="pill idea">IDEA</span>
+    </div>
+  </div>
+
+  <!-- ===== D. TRIP STORY (PILLAR 3) ===== -->
+  <div class="section"><div class="bar"></div><h2>D · Trip Story (Pillar 3)</h2><div class="bar"></div></div>
+  <div class="wrap">
+    <div class="node">
+      <div class="k">Tab 3</div><h3>Trip Story</h3>
+      <div class="d">Foto tersusun per hari & lokasi dari itinerary. (sudah ada)</div>
+      <span class="pill on">ON · trip-planner.html</span>
+    </div>
+    <div class="node">
+      <div class="k">Aksi</div><h3>Kamera Trippi</h3>
+      <div class="d">Foto lewat kamera app (bukan auto-upload). Manual import juga.</div>
+      <span class="pill soon">SOON</span>
+    </div>
+  </div>
+
+  <!-- ===== ARROWS / NAV FLOW ===== -->
+  <div class="section"><div class="bar"></div><h2>Alur Navigasi Utama</h2><div class="bar"></div></div>
+  <div class="arrows">
+    <div class="row"><span class="tag">Waitlist</span><span class="arr">→</span><span class="tag">Buat/Gabung Room</span><span class="arr">→</span><span class="tag">Undang Member</span></div>
+    <div class="row"><span class="tag">Undang Member</span><span class="arr">→</span><span class="tag">Trip Room (Tab 1)</span><span class="arr">→</span><span class="tag">Usulkan Tempat</span><span class="arr">→</span><span class="tag">Voting & Sort</span><span class="arr">→</span><span class="tag">Ketua Kunci</span></div>
+    <div class="row"><span class="tag">Trip Room</span><span class="arr">⇄</span><span class="tag">Stay Connected (Tab 2)</span><span class="arr">⇄</span><span class="tag">Trip Story (Tab 3)</span> <span style="color:var(--mut)">(bottom nav, 3 tab)</span></div>
+    <div class="row"><span class="tag">Stay Connected</span><span class="arr">→</span><span class="tag">Signal Terputus (notif)</span> <span style="color:var(--mut)">/ IDEA:</span> <span class="tag">Offline Mesh</span></div>
+    <div class="row"><span class="tag">Ketua Kunci</span><span class="arr">→</span><span class="tag">Trip Story</span> <span style="color:var(--mut)">(foto otomatis tersusun by hari/lokasi)</span></div>
+  </div>
+
+  <div class="note">
+    <b>Catatan untuk team:</b> Flow ini cocok buat showcase Fase 0→1. Item <b>SOON</b> belum ada di mockup — akan dibuat saat prototype diklik diperluas. Item <b>IDEA</b> (Offline Mesh) sedang divalidasi lewat survey. Semua panah ⇄ = navigasi bebas lewat bottom nav; panah → = alur berurutan (onboarding → room).
+  </div>
+</body>
+</html>
