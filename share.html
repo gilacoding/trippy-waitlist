@@ -3,99 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trippi — Link Sebar (Fase 0)</title>
+<title>Trippi — Link & Teks Sebar (Fase 0)</title>
 <style>
   :root{ --bg:#0d0f14; --card:#1a1e27; --accent:#ff7a1a; --accent2:#ffb35c; --txt:#eef1f6; --mut:#8b93a3; }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{background:var(--bg); color:var(--txt); font-family:'Inter',system-ui,sans-serif; padding:28px 16px; line-height:1.5;}
-  .wrap{max-width:680px; margin:0 auto;}
+  body{background:var(--bg); color:var(--txt); font-family:'Inter',system-ui,sans-serif; padding:28px 16px; line-height:1.55;}
+  .wrap{max-width:700px; margin:0 auto;}
   h1{font-size:22px; margin-bottom:4px;}
   .sub{color:var(--mut); font-size:13px; margin-bottom:22px;}
   .card{background:var(--card); border:1px solid #2a2f3a; border-radius:14px; padding:16px; margin-bottom:14px;}
   .card h2{font-size:15px; margin-bottom:4px; color:var(--accent2);}
   .card p{font-size:12.5px; color:var(--mut); margin-bottom:10px;}
-  .link{display:flex; gap:8px; align-items:center;}
-  .link code{flex:1; background:#11141b; border:1px solid #2a2f3a; border-radius:8px; padding:9px 10px; font-size:11.5px; word-break:break-all; color:#cfd6e2;}
+  .links{display:flex; flex-direction:column; gap:10px;}
+  .links>div{display:flex; gap:8px; align-items:flex-start;}
+  .links code{flex:1; background:#11141b; border:1px solid #2a2f3a; border-radius:8px; padding:9px 10px; font-size:11.5px; word-break:break-all; color:#cfd6e2;}
   button{cursor:pointer; border:none; border-radius:8px; padding:9px 12px; font-weight:700; font-size:12.5px; background:var(--accent); color:#1a0f04; white-space:nowrap;}
   button.done{background:#2e7d49; color:#fff;}
+  .post{background:#11141b; border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px; font-size:13px; margin-bottom:10px; white-space:pre-wrap;}
+  .tag{display:inline-block; font-size:10.5px; color:var(--accent2); background:rgba(255,179,92,.1); border:1px solid rgba(255,179,92,.3); border-radius:6px; padding:2px 7px; margin-bottom:6px;}
   .note{font-size:11.5px; color:var(--mut); margin-top:8px; padding:8px 10px; background:#11141b; border-radius:8px;}
-  .metrics{background:#11141b; border-radius:10px; padding:12px 14px; font-size:12.5px; margin-top:8px;}
-  .metrics b{color:var(--accent2);}
   footer{color:var(--mut); font-size:11px; text-align:center; margin-top:24px;}
   code.inl{background:#11141b; padding:1px 5px; border-radius:4px; color:#cfd6e2;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🔗 Link Sebar Trippi (Fase 0)</h1>
-  <p class="sub">Copy tiap link ke channel-nya. Tracking <code class="inl">src</code> &amp; A/B <code class="inl">v</code> otomatis masuk ke Formspree.</p>
+  <h1>🔗 Trippi — Link & Teks Sebar (Fase 0)</h1>
+  <p class="sub">Copy link + teks di bawah, paste ke grup. Tracking <code class="inl">v</code> (A/B) &amp; <code class="inl">src</code> otomatis masuk Formspree.</p>
 
   <div class="card">
-    <h2>A · Instagram Story / Close circle</h2>
-    <p>Variant B (emosional / pain). Target: orang yang selalu ngatur trip.</p>
-    <div class="link">
-      <code id="l-ig">https://gilacoding.github.io/trippy-waitlist/landing.html?v=b&amp;src=ig_story</code>
-      <button onclick="copy('l-ig',this)">Copy</button>
+    <h2>📎 Link (wrap ke bit.ly dulu buat klik-count)</h2>
+    <div class="links">
+      <div><code id="l-ig">https://gilacoding.github.io/trippy-waitlist/landing.html?v=b&amp;src=ig_story</code><button onclick="copy('l-ig',this)">Copy</button></div>
+      <div><code id="l-tc">https://gilacoding.github.io/trippy-waitlist/landing.html?v=a&amp;src=travel_comm</code><button onclick="copy('l-tc',this)">Copy</button></div>
     </div>
+    <div class="note">IG Story / close circle → pakai link <b>B</b>. Komunitas travel (FB/Reddit/Discord) → pakai link <b>A</b>.</div>
   </div>
 
   <div class="card">
-    <h2>B · Komunitas Travel (grup FB / Discord / Reddit)</h2>
-    <p>Variant A (netral / feature). Biar bisa bandingkan conversion A vs B.</p>
-    <div class="link">
-      <code id="l-tc">https://gilacoding.github.io/trippy-waitlist/landing.html?v=a&amp;src=travel_comm</code>
-      <button onclick="copy('l-tc',this)">Copy</button>
-    </div>
-  </div>
+    <h2>💬 Teks buat komunitas travel</h2>
 
-  <div class="card">
-    <h2>C · WhatsApp grup / Broadcast</h2>
-    <p>Variant B. Banyak planner ada di grup WA.</p>
-    <div class="link">
-      <code id="l-wa">https://gilacoding.github.io... </code>
-      <button onclick="copywa(this)">Copy WA-ready</button>
-    </div>
-    <div class="note">Link WA-ready di-bake jadi prefilled text: <i>"Lagi bikin app buat orang yang selalu ngatur trip grup — bantu 1 menit? {{link}}"</i></div>
-  </div>
+    <span class="tag">FACEBOOK GROUP TRAVEL</span>
+    <div class="post" id="p-fb">Hai teman-teman sesama petualang! 👋
 
-  <div class="card">
-    <h2>D · Link "pendek" (wrap ke bit.ly)</h2>
-    <p>GitHub Pages URL panjang. Untuk click-count (denominator visitor→email), wrap tiap link di atas ke bit.ly dulu, pakai akun kamu.</p>
-    <div class="note">Cara: buka bit.ly → paste link A/B/C → Copy short link → sebar itu. Di bit.ly dashboard kamu lihat jumlah klik = <b>visitor</b>.</div>
+Lagi iseng bikin sesuatu buat kita yang suka jalan bareng: namanya Trippi. Intinya biar pas trip grup nggak berantakan di chat — usulin tempat bareng, voting, terus yang jadi ketua bisa kunci itinerary-nya. 😄
+
+Masih awal banget dan jujur butuh banget dengar cerita kalian. Sempetin 1 menit buat kasih email + jawab 3 pertanyaan kecil? Hadiannya: kamu ikut nentuin app ini dibikin kayak gimana. 🙏
+
+Linknya di komen ya!</div>
+    <button onclick="copy('p-fb',this)">Copy teks FB</button>
+
+    <span class="tag" style="margin-top:14px;">REDDIT (r/indonesia, r/travel)</span>
+    <div class="post" id="p-red">Hey fellow travelers! 👋
+
+I'm tinkering with a small app for group trips — Trippi. The idea: suggest places together, vote, and the trip lead can lock the itinerary so the group chat stops spiraling. 🗺️
+
+Still super early and I'd love real input from people who travel often. Takes 1 min — drop your email + 3 quick questions. You basically help shape what gets built. 🙏
+
+Link in the comments!</div>
+    <button onclick="copy('p-red',this)">Copy teks Reddit</button>
+
+    <span class="tag" style="margin-top:14px;">DISCORD TRAVEL SERVER</span>
+    <div class="post" id="p-disc">🧭 Woy sesama traveller! Lagi bikin Trippi — app buat trip grup biar nggak chaos di chat: usulin + voting tempat, ketua yang kunci itinerary.
+
+Masih awal, butuh banget masukan kalian. Sempetin 1 menit buat isi email + 3 pertanyaan? Nanti yang jawab dapet prioritas pas beta dibuka. 👉 link di bawah</div>
+    <button onclick="copy('p-disc',this)">Copy teks Discord</button>
+
+    <span class="tag" style="margin-top:14px;">WHATSAPP GRUP TRAVEL</span>
+    <div class="post" id="p-wa">Halo semuaa 👋 Lagi bikin Trippi, app buat orang yang suka jalan bareng — biar rencana trip nggak berantakan di grup. Masih awal banget, sempatin 1 menit buat bantu isi email + 3 pertanyaan kecil? Hadianya ikut nentuin app ini dibikin gimana 😄 Linknya di bawah ya!</div>
+    <button onclick="copy('p-wa',this)">Copy teks WA</button>
   </div>
 
   <div class="card">
     <h2>📊 Metric yang diincar (lihat di Formspree)</h2>
-    <div class="metrics">
-      <div>1. <b>Visitor → Email</b> = klik bit.ly ÷ jumlah submit. Target awal <b>5–10%</b>.</div>
-      <div>2. <b>Email → Survey selesai</b> = submit ÷ entry yang punya q1+q2+q3. Ini signal interest terkuat.</div>
-      <div>3. <b>% q2 = "Saya"</b> = calon early adopter (planner).</div>
-      <div style="margin-top:6px; color:var(--mut);">Bandingkan <code class="inl">v=a</code> vs <code class="inl">v=b</code> + <code class="inl">src</code> tiap channel.</div>
+    <div class="note" style="background:#11141b;">
+      1. <b>Visitor → Email</b> = klik bit.ly ÷ submit. Target awal <b>5–10%</b>.<br>
+      2. <b>Email → Survey selesai</b> = submit ÷ entry lengkap. Signal interest terkuat.<br>
+      3. <b>% q2 = "Saya"</b> = calon early adopter.<br>
+      Bandingkan <code class="inl">v=a</code> vs <code class="inl">v=b</code> + tiap <code class="inl">src</code>.
     </div>
   </div>
 
-  <footer>Trippi Fase 0 · link ini internal, jangan disebar ke publik.</footer>
+  <footer>Trippi Fase 0 · halaman ini internal, jangan disebar.</footer>
 </div>
 
 <script>
   const BASE = "https://gilacoding.github.io/trippy-waitlist/landing.html";
   document.getElementById('l-ig').textContent = BASE + "?v=b&src=ig_story";
   document.getElementById('l-tc').textContent = BASE + "?v=a&src=travel_comm";
-  const waLink = BASE + "?v=b&src=wa_grup";
-  document.getElementById('l-wa').textContent = "https://wa.me/?text=" + encodeURIComponent("Lagi bikin app buat orang yang selalu ngatur trip grup — bantu 1 menit? " + waLink);
 
   function copy(id, btn){
-    const t = document.getElementById(id).textContent;
+    const el = document.getElementById(id);
+    const t = el.tagName === 'CODE' ? el.textContent : el.innerText;
     navigator.clipboard.writeText(t).then(()=>{
+      const orig = btn.textContent;
       btn.textContent='Copied ✓'; btn.classList.add('done');
-      setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done'); }, 1400);
-    });
-  }
-  function copywa(btn){
-    const t = document.getElementById('l-wa').textContent;
-    navigator.clipboard.writeText(t).then(()=>{
-      btn.textContent='Copied ✓'; btn.classList.add('done');
-      setTimeout(()=>{ btn.textContent='Copy WA-ready'; btn.classList.remove('done'); }, 1400);
+      setTimeout(()=>{ btn.textContent=orig; btn.classList.remove('done'); }, 1400);
     });
   }
 </script>
