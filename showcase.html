@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trippi — Showcase</title>
+<style>
+  :root{
+    --bg:#0e1014; --card:#171b22; --card2:#1d222b; --line:#2a313c;
+    --txt:#e8ecf2; --mut:#8b95a5; --acc:#ff9b3d; --acc2:#ffb85c;
+    --grn:#37d39b; --blu:#5aa9ff; --vio:#b78bff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; padding:34px 18px 60px;}
+  .wrap{max-width:760px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; font-size:26px; letter-spacing:.5px;}
+  .brand .dot{width:13px; height:13px; border-radius:50%; background:linear-gradient(135deg,var(--acc),var(--acc2));}
+  .sub{color:var(--mut); font-size:14px; margin-top:6px;}
+  .order{margin:22px 0 6px; font-size:12.5px; color:var(--mut);}
+  .order b{color:var(--txt);}
+  .card{display:block; text-decoration:none; background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:18px; margin-top:14px; transition:transform .12s, border-color .2s;}
+  .card:hover{transform:translateY(-2px); border-color:var(--acc);}
+  .card .k{font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut);}
+  .card h3{margin:4px 0 6px; font-size:18px; color:var(--txt);}
+  .card p{margin:0; font-size:13px; color:var(--mut);}
+  .card .go{float:right; color:var(--acc2); font-weight:700; font-size:13px; margin-top:2px;}
+  .card .pill{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; margin-top:10px; font-weight:600;}
+  .pill.on{background:rgba(55,211,155,.14); color:var(--grn);}
+  .pill.soon{background:rgba(90,169,255,.14); color:var(--blu);}
+  .pill.idea{background:rgba(183,139,255,.14); color:var(--vio);}
+  .note{margin-top:26px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-size:12.5px; color:var(--mut);}
+  .note b{color:var(--txt);}
+  a.back{color:var(--acc2); text-decoration:none; font-size:13px;}
+  .clear{clear:both;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Trippi</div>
+    <div class="sub">Showcase alur aplikasi — dari validasi ide sampai prototype klik.</div>
+
+    <div class="order"><b>Urutan lihat:</b> 1) Flow Map → 2) Clickable Prototype → 3) Waitlist (validasi)</div>
+
+    <a class="card" href="flow-map.html">
+      <span class="go">Buka →</span>
+      <div class="k">Navigasi · Fondasi</div>
+      <h3>1 · Flow Map</h3>
+      <p>Peta layar & alur antar page. Status tiap screen: ON / SOON / IDEA.</p>
+      <span class="pill on">ON · sudah ada</span>
+      <div class="clear"></div>
+    </a>
+
+    <a class="card" href="trip-planner.html">
+      <span class="go">Buka →</span>
+      <div class="k">Prototype · Klik</div>
+      <h3>2 · Clickable Prototype (App)</h3>
+      <p>Trippi dalam telepon. Buat trip → undang → usulkan → vote → kunci → Stay Connected → Trip Story. Semua bisa diklik.</p>
+      <span class="pill on">ON · bisa diklik</span>
+      <div class="clear"></div>
+    </a>
+
+    <a class="card" href="landing.html">
+      <span class="go">Buka →</span>
+      <div class="k">Validasi · Fase 0</div>
+      <h3>3 · Waitlist / Landing</h3>
+      <p>Halaman validasi kebutuhan: email → 3 survey → early-tester. Data masuk ke Formspree.</p>
+      <span class="pill on">ON · live</span>
+      <div class="clear"></div>
+    </a>
+
+    <a class="card" href="share.html">
+      <span class="go">Buka →</span>
+      <div class="k">Sebar · Internal</div>
+      <h3>Share Kit (link & teks)</h3>
+      <p>Link per-channel + teks copy-ready buat sebar ke komunitas travel.</p>
+      <span class="pill on">ON</span>
+      <div class="clear"></div>
+    </a>
+
+    <div class="note">
+      <b>Untuk team:</b> Buka <b>Flow Map</b> dulu untuk paham struktur, lalu <b>Clickable Prototype</b> untuk merasakan alurnya.
+      Item berstatus <b>SOON</b> (Buat/Gabung Room, Undang, Signal Terputus, Kamera Trippi) sudah ada di dalam prototype sebagai layar navigabel.
+      Item <b>IDEA</b> (Offline Mesh) masih divalidasi lewat survey waitlist.
+    </div>
+  </div>
+</body>
+</html>
